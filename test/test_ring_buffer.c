@@ -17,11 +17,12 @@ static void test_put_get_buffer(void) {
     uint8_t out_byte;
     ring_buffer_t rb;
     rb_init(&rb);
-    rb_put(&rb, byte);
-    bool ok = rb_get(&rb, &out_byte);
+    bool put_ok = rb_put(&rb, byte);
+    assert(put_ok);
+    bool get_ok = rb_get(&rb, &out_byte);
     bool got = (byte == out_byte);
+    assert(get_ok);
     assert(got);
-    assert(ok);
 }
 
 static void test_fifo(void) {
@@ -30,24 +31,22 @@ static void test_fifo(void) {
     ring_buffer_t rb;
     rb_init(&rb);
     for (int i = 0; i < 5; i++) {
-        rb_put(&rb, ins[i]);
+        bool ok = rb_put(&rb, ins[i]);
+        assert(ok);
     }
-    bool got = true;
     for (int i = 0; i < 5; i++) {
-        rb_get(&rb, &outs[i]);
-        if (ins[i] != outs[i]) {
-            got = false;
-            break;
-        }
+        bool ok = rb_get(&rb, &outs[i]);
+        assert(ok);
+        assert (ins[i] == outs[i]);
     }
-    assert(got);
 }
 
 static void test_fill_to_rb_size(void) {
     ring_buffer_t rb;
     rb_init(&rb);
     for (int i = 0; i < RB_SIZE; i++) {
-        rb_put(&rb, i);
+        bool ok = rb_put(&rb, i);
+        assert(ok);
     }
 }
 
@@ -55,24 +54,25 @@ static void test_put_on_full(void) {
     ring_buffer_t rb;
     rb_init(&rb);
     const uint8_t byte = 1;
-    uint8_t want[RB_SIZE];
     uint8_t out_byte[RB_SIZE];
     for (int i = 0; i < RB_SIZE; i++) {
         rb_put(&rb, i);
     }
-    const bool ok = rb_put(&rb, byte);
+    bool ok = rb_put(&rb, byte);
     assert(!ok);
 
     bool got = true;
     for (int i = 0; i < RB_SIZE; i++) {
-        want[i] = i;
         rb_get(&rb, &out_byte[i]);
-        if (out_byte[i] != want[i]) {
+        if (out_byte[i] != i) {
             got = false;
             break;
         }
     }
     assert(got);
+
+    ok = rb_get(&rb, NULL);  // Check buffer is empty
+    assert(!ok);
 }
 
 static void test_wrap_around(void) {
@@ -92,6 +92,47 @@ static void test_wrap_around(void) {
         }
     }
     assert(got);
+
+    for (int i = 100; i < 100 + RB_SIZE; i++) {
+        rb_get(&rb, &out_byte);
+        assert(out_byte == i);
+    }
+}
+
+static void test_free_running_wrap(void) {
+    ring_buffer_t rb;
+    rb_init(&rb);
+    uint8_t out_byte;
+
+    for (int i = 0; i < 250; i++) {  // get to index 250
+        rb_put(&rb, 1);
+        rb_get(&rb, &out_byte);
+    }
+
+    for (int i = 0; i < 10; i++) {  // head wraps to 5, tail is at 250
+        bool ok = rb_put(&rb, i);
+        assert(ok);  // Make sure the puts still succeed
+    }
+
+    for (int i = 0; i < 10; i++) {  // Check they come out in the right order, and that gets are okay
+        bool ok = rb_get(&rb, &out_byte);
+        assert(ok);
+        assert(i == out_byte);
+    }
+}
+
+static void test_stress(void) {
+    ring_buffer_t rb;
+    rb_init(&rb);
+    uint8_t out_byte;
+    for (int i = 0; i < 1000; i++) {
+        for (int j = 0; j < RB_SIZE; j++) {
+            rb_put(&rb, j);
+        }
+        for (int j = 0; j < RB_SIZE; j++) {
+            rb_get(&rb, &out_byte);
+        }
+    }
 }
 
 int main(void) {
@@ -101,6 +142,8 @@ int main(void) {
     test_fill_to_rb_size();
     test_put_on_full();
     test_wrap_around();
+    test_free_running_wrap();
+    test_stress();
     printf("All ring buffer tests passed\n");
     return 0;
 }
