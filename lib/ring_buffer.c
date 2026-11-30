@@ -1,7 +1,4 @@
 #include "ring_buffer.h"
-
-#include <iso646.h>
-#include <stddef.h>
 #include <stdint.h>
 
 void rb_init(ring_buffer_t *rb) {

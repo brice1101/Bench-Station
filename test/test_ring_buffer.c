@@ -61,15 +61,10 @@ static void test_put_on_full(void) {
     bool ok = rb_put(&rb, byte);
     assert(!ok);
 
-    bool got = true;
     for (int i = 0; i < RB_SIZE; i++) {
         rb_get(&rb, &out_byte[i]);
-        if (out_byte[i] != i) {
-            got = false;
-            break;
-        }
+        assert(out_byte[i] == i);
     }
-    assert(got);
 
     ok = rb_get(&rb, NULL);  // Check buffer is empty
     assert(!ok);
@@ -131,6 +126,7 @@ static void test_stress(void) {
         }
         for (int j = 0; j < RB_SIZE; j++) {
             rb_get(&rb, &out_byte);
+            assert(out_byte == j);
         }
     }
 }
