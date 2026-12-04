@@ -3,6 +3,9 @@ F_CPU	= 16000000UL
 PORT   ?= /dev/ttyACM0
 TARGET	= main
 
+SRCS = uart.c main.c
+HDRS = uart.h
+
 CC		= avr-gcc
 CFLAGS	= -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall -Wextra -std=c11
 
@@ -11,8 +14,8 @@ HOST_CFLAGS	= -Wall -Wextra -Werror -std=c11 -g -Ilib -fsanitize=address,undefin
 
 all: $(TARGET).hex
 
-$(TARGET).elf: $(TARGET).c
-	$(CC) $(CFLAGS) -o $@ $<
+$(TARGET).elf: $(SRCS) $(HDRS)
+	$(CC) $(CFLAGS) $(SRCS) -o $@
 	avr-size --mcu=$(MCU) -C $@
 
 $(TARGET).hex: $(TARGET).elf
