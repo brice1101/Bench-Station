@@ -1,7 +1,7 @@
 #ifndef BENCH_STATION_UART_H
 #define BENCH_STATION_UART_H
 
-// Initializes the UART driver. Must be called before uart_putc and uart_puts
+// Initializes the UART driver, connects printf to UART. Must be called before uart_putc and uart_puts
 void uart_init(void);
 
 // Transmits a single character to UART
