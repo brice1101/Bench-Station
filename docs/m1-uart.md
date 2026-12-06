@@ -84,6 +84,8 @@ to, a `uint8_t`. Write a test that crosses the 255 → 0 boundary to catch this.
 
 **Concurrency rule:**
 
+Single-producer, single-consumer rule. 
+
 ### Tests
 1. New buffer is empty
 2. Put one byte, get the same byte back
