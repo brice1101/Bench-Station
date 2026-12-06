@@ -10,9 +10,9 @@ Makefile, register-level blink, a UART driver with an interrupt-driven receive i
 - [x] Register-level blink (PB7, onboard LED on D13)
 - [x] Makefile: `make`, `make flash`, `make disasm`, `make clean`, `make test`
 - [x] `ring_buffer.h` API and contract
-- [ ] `ring_buffer.c` written test-first
-- [ ] Step 1: polled transmit, "Hello" visible in picocom
-- [ ] Step 2: `printf` via `FDEV_SETUP_STREAM`
+- [x] `ring_buffer.c` written test-first
+- [x] Step 1: polled transmit, "Hello" visible in picocom
+- [x] Step 2: `printf` via `FDEV_SETUP_STREAM`
 - [ ] Step 3: RX interrupt into ring buffer, with echo
 - [ ] Tag `m1-uart`, update README, photo
 

@@ -1,15 +1,15 @@
-#include <avr/io.h>
-#include <stdint.h>
+#include <stdio.h>
 #include <util/delay.h>
 
-#define LED PB7
+#include "uart.h"
+
 
 int main() {
-    DDRB |= (1 << LED);
+    uart_init();
+    uint8_t count = 0;
     while (1) {
-        PORTB |= (1 << LED);
-        _delay_ms(1000);
-        PORTB &= ~(1 << LED);
-        _delay_ms(1000);
+        printf("count = %u\r\n" ,count);
+        _delay_ms(5000);
+        count++;
     }
 }
