@@ -14,8 +14,8 @@ _Static_assert(RB_SIZE > 0 && (RB_SIZE & (RB_SIZE - 1)) == 0, "Ring buffer size 
 // Caller should not write head or tail directly, this is managed by get/put
 typedef struct {
     uint8_t data[RB_SIZE];
-    uint8_t head;
-    uint8_t tail;
+    uint8_t volatile head;
+    uint8_t volatile tail;
 } ring_buffer_t;
 
 

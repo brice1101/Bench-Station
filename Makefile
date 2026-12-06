@@ -3,11 +3,11 @@ F_CPU	= 16000000UL
 PORT   ?= /dev/ttyACM0
 TARGET	= main
 
-SRCS = uart.c main.c
-HDRS = uart.h
+SRCS = main.c uart.c lib/ring_buffer.c
+HDRS = uart.h lib/ring_buffer.h
 
 CC		= avr-gcc
-CFLAGS	= -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall -Wextra -std=c11
+CFLAGS	= -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall -Wextra -std=c11 -Ilib
 
 HOST_CC		= gcc
 HOST_CFLAGS	= -Wall -Wextra -Werror -std=c11 -g -Ilib -fsanitize=address,undefined

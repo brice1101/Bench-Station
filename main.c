@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <avr/interrupt.h>
 #include <util/delay.h>
 
 #include "uart.h"
@@ -6,10 +7,15 @@
 
 int main() {
     uart_init();
-    uint8_t count = 0;
+    sei();
+    printf("Hello\r\n");
+    char c;
     while (1) {
-        printf("count = %u\r\n" ,count);
-        _delay_ms(5000);
-        count++;
+        if (uart_try_getc(&c)) {
+            if (c == '\r') {
+                uart_putc('\r');
+                uart_putc('\n');
+            } else {uart_putc(c);}
+        }
     }
 }
