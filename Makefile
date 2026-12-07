@@ -30,11 +30,15 @@ disasm: $(TARGET).elf
 clean:
 	rm -f *.elf *.hex
 
-test: build/test_ring_buffer
+test: build/test_ring_buffer build/test_time_util
 	./build/test_ring_buffer
+	./build/test_time_util
 
 build/test_ring_buffer: test/test_ring_buffer.c lib/ring_buffer.c lib/ring_buffer.h | build
 	$(HOST_CC) $(HOST_CFLAGS) -o $@ test/test_ring_buffer.c lib/ring_buffer.c
+
+build/test_time_util: test/test_time_util.c lib/time_util.c lib/time_util.h | build
+	$(HOST_CC) $(HOST_CFLAGS) -o $@ test/test_time_util.c lib/time_util.c
 
 build:
 	mkdir -p build
