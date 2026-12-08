@@ -12,6 +12,9 @@ add_executable(bench_station
         lib/time_util.c
         lib/time_util.h
         hal_timer.c
-        hal_timer.h)
+        hal_timer.h
+        lib/format.c
+        lib/format.h
+        test/test_format.c)
 
 target_include_directories(bench_station PRIVATE lib)
