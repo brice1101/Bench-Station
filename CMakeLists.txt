@@ -8,6 +8,10 @@ add_executable(bench_station
         uart.h
         uart.c
         lib/ring_buffer.c
-        lib/ring_buffer.h)
+        lib/ring_buffer.h
+        lib/time_util.c
+        lib/time_util.h
+        hal_timer.c
+        hal_timer.h)
 
 target_include_directories(bench_station PRIVATE lib)

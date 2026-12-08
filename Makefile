@@ -3,8 +3,8 @@ F_CPU	= 16000000UL
 PORT   ?= /dev/ttyACM0
 TARGET	= main
 
-SRCS = main.c uart.c lib/ring_buffer.c
-HDRS = uart.h lib/ring_buffer.h
+SRCS = main.c uart.c lib/ring_buffer.c hal_timer.c lib/time_util.c
+HDRS = uart.h lib/ring_buffer.h hal_timer.h lib/time_util.h
 
 CC		= avr-gcc
 CFLAGS	= -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall -Wextra -std=c11 -Ilib
